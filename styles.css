@@ -37,6 +37,33 @@ body {
     color: var(--text-color);
     line-height: 1.6;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Animated background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 255, 65, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 255, 65, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: pulse 8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
 }
 
 .container {
@@ -51,16 +78,18 @@ body {
     top: 20px;
     right: 20px;
     z-index: 1000;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.8);
     padding: 15px 20px;
     border-radius: 50px;
     border: 2px solid var(--border-color);
     box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
     transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
 }
 
 .theme-toggle:hover {
-    box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.6);
+    transform: translateY(-2px);
 }
 
 .theme-toggle label {
@@ -122,13 +151,16 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.2);
+    backdrop-filter: blur(10px);
 }
 
 header .container {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    z-index: 1;
 }
 
 .logo h1 {
@@ -137,6 +169,16 @@ header .container {
     color: var(--primary-color);
     text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
     letter-spacing: 4px;
+    animation: titleGlow 3s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% {
+        text-shadow: 0 0 20px var(--primary-color), 0 0 40px var(--primary-color);
+    }
+    50% {
+        text-shadow: 0 0 40px var(--primary-color), 0 0 80px var(--primary-color), 0 0 120px var(--primary-color);
+    }
 }
 
 .tagline {
@@ -145,6 +187,18 @@ header .container {
     opacity: 0.8;
     letter-spacing: 2px;
     margin-top: 5px;
+    animation: slideIn 0.8s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
 }
 
 .navbar ul {
@@ -168,7 +222,7 @@ header .container {
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--primary-color);
+    background: linear-gradient(90deg, var(--primary-color), transparent);
     transition: width 0.3s ease;
     box-shadow: 0 0 10px var(--primary-color);
 }
@@ -180,14 +234,39 @@ header .container {
 .navbar a:hover {
     color: var(--primary-color);
     text-shadow: 0 0 10px var(--primary-color);
+    transform: translateY(-2px);
 }
 
 /* Hero Section */
 .hero {
     background: linear-gradient(135deg, var(--tertiary-color) 0%, var(--secondary-color) 50%, var(--tertiary-color) 100%);
-    padding: 100px 0;
+    padding: 120px 0;
     text-align: center;
     border-bottom: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, var(--primary-color) 0%, transparent 70%);
+    opacity: 0.05;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .hero h2 {
@@ -197,6 +276,8 @@ header .container {
     color: var(--primary-color);
     text-shadow: 0 0 30px var(--primary-color), 0 0 60px var(--primary-color);
     animation: glow 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
 }
 
 @keyframes glow {
@@ -212,10 +293,24 @@ header .container {
     font-size: 20px;
     margin-bottom: 30px;
     opacity: 0.9;
+    animation: fadeInUp 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 0.9;
+        transform: translateY(0);
+    }
 }
 
 .cta-button {
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #00ff41);
     color: var(--secondary-color);
     border: none;
     padding: 15px 40px;
@@ -224,20 +319,40 @@ header .container {
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 0 20px var(--primary-color);
+    box-shadow: 0 0 20px var(--primary-color), 0 0 40px rgba(0, 255, 65, 0.3);
     text-transform: uppercase;
     letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+    left: 100%;
 }
 
 .cta-button:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 40px var(--primary-color);
+    transform: scale(1.12) translateY(-3px);
+    box-shadow: 0 0 50px var(--primary-color), 0 0 80px rgba(0, 255, 65, 0.4);
 }
 
 /* Featured Games */
 .featured-games {
     padding: 80px 0;
     background: var(--secondary-color);
+    position: relative;
+    z-index: 1;
 }
 
 .featured-games h2 {
@@ -246,6 +361,18 @@ header .container {
     margin-bottom: 60px;
     color: var(--primary-color);
     text-shadow: 0 0 20px var(--primary-color);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .game-grid {
@@ -262,11 +389,44 @@ header .container {
     transition: all 0.3s ease;
     cursor: pointer;
     box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+    position: relative;
+    animation: cardSlideIn 0.6s ease-out backwards;
+}
+
+.game-card:nth-child(1) { animation-delay: 0.1s; }
+.game-card:nth-child(2) { animation-delay: 0.2s; }
+.game-card:nth-child(3) { animation-delay: 0.3s; }
+.game-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.game-card:hover::before {
+    left: 100%;
 }
 
 .game-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 30px var(--primary-color), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    transform: translateY(-15px) rotateZ(0.5deg);
+    box-shadow: 0 0 40px var(--primary-color), inset 0 0 20px rgba(0, 255, 65, 0.1), 0 20px 40px rgba(0, 255, 65, 0.1);
     border-color: var(--primary-color);
 }
 
@@ -275,6 +435,28 @@ header .container {
     height: 200px;
     background: linear-gradient(135deg, var(--tertiary-color) 0%, var(--secondary-color) 100%);
     border-bottom: 2px solid var(--border-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 65, 0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
 }
 
 .game-card h3 {
@@ -292,7 +474,7 @@ header .container {
 .play-button {
     width: calc(100% - 30px);
     margin: 0 15px 15px;
-    background: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color), #00ff41);
     color: var(--secondary-color);
     border: none;
     padding: 12px;
@@ -304,8 +486,8 @@ header .container {
 }
 
 .play-button:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 20px var(--primary-color);
+    transform: scale(1.08);
+    box-shadow: 0 0 25px var(--primary-color);
 }
 
 /* Games Section */
@@ -313,6 +495,8 @@ header .container {
     padding: 80px 0;
     background: var(--tertiary-color);
     border-top: 2px solid var(--border-color);
+    position: relative;
+    z-index: 1;
 }
 
 .games-section h2 {
@@ -343,16 +527,29 @@ header .container {
     text-transform: uppercase;
     font-size: 12px;
     letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
 }
 
-.filter-btn:hover {
+.filter-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
     background: var(--primary-color);
-    color: var(--secondary-color);
-    box-shadow: 0 0 15px var(--primary-color);
+    z-index: -1;
+    transition: left 0.3s ease;
 }
 
+.filter-btn:hover::before,
+.filter-btn.active::before {
+    left: 0;
+}
+
+.filter-btn:hover,
 .filter-btn.active {
-    background: var(--primary-color);
     color: var(--secondary-color);
     box-shadow: 0 0 20px var(--primary-color);
 }
@@ -373,11 +570,27 @@ header .container {
     align-items: center;
     transition: all 0.3s ease;
     cursor: pointer;
+    position: relative;
+}
+
+.game-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.game-item:hover::after {
+    width: 100%;
 }
 
 .game-item:hover {
     transform: translateX(10px);
-    box-shadow: 0 0 25px var(--primary-color), inset 0 0 15px rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 30px var(--primary-color), inset 0 0 15px rgba(0, 255, 65, 0.1);
 }
 
 .game-title {
@@ -403,6 +616,8 @@ header .container {
     background: var(--secondary-color);
     border-top: 2px solid var(--border-color);
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 .community h2 {
@@ -431,11 +646,45 @@ header .container {
     border-radius: 10px;
     transition: all 0.3s ease;
     box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+    position: relative;
+    overflow: hidden;
+    animation: statBounce 1s ease-out backwards;
+}
+
+.stat:nth-child(1) { animation-delay: 0.1s; }
+.stat:nth-child(2) { animation-delay: 0.2s; }
+.stat:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes statBounce {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.stat::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 255, 65, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat:hover::before {
+    opacity: 1;
 }
 
 .stat:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 30px var(--primary-color), inset 0 0 20px rgba(0, 255, 65, 0.1);
+    transform: scale(1.08);
+    box-shadow: 0 0 40px var(--primary-color), inset 0 0 20px rgba(0, 255, 65, 0.1);
 }
 
 .stat h3 {
@@ -443,11 +692,15 @@ header .container {
     margin-bottom: 15px;
     color: var(--primary-color);
     text-shadow: 0 0 15px var(--primary-color);
+    position: relative;
+    z-index: 1;
 }
 
 .stat p {
     font-size: 16px;
     opacity: 0.8;
+    position: relative;
+    z-index: 1;
 }
 
 /* Footer */
@@ -456,6 +709,8 @@ footer {
     border-top: 2px solid var(--border-color);
     padding: 40px 0;
     text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
 footer .container {
@@ -481,6 +736,22 @@ footer p {
     text-decoration: none;
     font-size: 14px;
     transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-links a::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.footer-links a:hover::before {
+    width: 100%;
 }
 
 .footer-links a:hover {
